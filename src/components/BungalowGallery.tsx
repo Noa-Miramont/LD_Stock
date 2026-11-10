@@ -20,11 +20,11 @@ type GalleryPhoto = { src: string, alt: string }
 
 const photoSets: Record<'neuf' | 'occasion', GalleryPhoto[]> = {
   neuf: [
-    { src: '/img/Bungalow_neuf_exterieur_1.jpeg', alt: 'Bungalow neuf, vue extérieure 1' },
-    { src: '/img/Bungalow_neuf_exterieur_2.jpeg', alt: 'Bungalow neuf, vue extérieure 2' },
-    { src: '/img/Bungalow_neuf_exterieur_3.jpeg', alt: 'Bungalow neuf, vue extérieure 3' },
-    { src: '/img/Bungalow_neuf_interieur_1.jpeg', alt: 'Bungalow neuf, vue intérieure 1' },
-    { src: '/img/Bungalow_neuf_interieur_2.jpeg', alt: 'Bungalow neuf, vue intérieure 2' },
+    { src: '/img/Bungalow_neuf_exterieur_1.jpeg', alt: 'Bungalow neuf 6 m x 2,50 m, vue extérieure 1' },
+    { src: '/img/Bungalow_neuf_exterieur_2.jpeg', alt: 'Bungalow neuf 6 m x 2,50 m, vue extérieure 2' },
+    { src: '/img/Bungalow_neuf_exterieur_3.jpeg', alt: 'Bungalow neuf 6 m x 2,50 m, vue extérieure 3' },
+    { src: '/img/Bungalow_neuf_interieur_1.jpeg', alt: 'Bungalow neuf 6 m x 2,50 m, vue intérieure 1' },
+    { src: '/img/Bungalow_neuf_interieur_2.jpeg', alt: 'Bungalow neuf 6 m x 2,50 m, vue intérieure 2' },
   ],
   occasion: [
     { src: '/img/Bungalow_occasion_exterieur_1.jpeg', alt: "Bungalow d'occasion 6 m x 3 m, vue extérieure 1" },
@@ -41,10 +41,10 @@ type Slide =
 
 const SWIPE_RATIO = 0.18
 
-export default function BungalowGallery({ variant = 'neuf' }: { variant?: 'neuf' | 'occasion' }) {
+export default function BungalowGallery({ variant }: { variant?: 'neuf' | 'occasion' }) {
   const slides: Slide[] = [
     { kind: 'model' },
-    ...photoSets[variant].map((photo) => ({ kind: 'photo' as const, src: photo.src, alt: photo.alt })),
+    ...(variant ? photoSets[variant] : []).map((photo) => ({ kind: 'photo' as const, src: photo.src, alt: photo.alt })),
   ]
   const total = slides.length
   const viewportRef = useRef<HTMLDivElement>(null)
@@ -124,6 +124,14 @@ export default function BungalowGallery({ variant = 'neuf' }: { variant?: 'neuf'
       setIndex(nextIndex)
       setOffset(0)
     }
+  }
+
+  if (total === 1) {
+    return (
+      <div className="relative h-full w-full">
+        <BungalowScene />
+      </div>
+    )
   }
 
   const windowSlides = [wrap(index - 1), index, wrap(index + 1)]

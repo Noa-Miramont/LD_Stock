@@ -7,6 +7,7 @@ export interface Dimensions {
   width: number; // en mètres
   height: number; // en mètres
   storageCapacity: number; // en m²
+  volume?: number; // en m³, affiché avec la surface quand renseigné
 }
 
 export interface characteristic {
@@ -16,6 +17,7 @@ export interface characteristic {
   fourth: string,
   fifth?: string,
   sixth?: string,
+  seventh?: string,
 }
 
 export interface DeliveryOptions {
@@ -31,6 +33,8 @@ export interface Container {
   state: ContainerState;
   description: string;
   littleDescription: string,
+  title?: string; // titre catalogue, remplace le titre généré
+  pageTitle?: string; // titre de la page produit, remplace le titre généré
   image: string; // chemin vers l'image du produit
   dimensions: Dimensions;
   purchasePrice: number; // prix à l'achat en € HT

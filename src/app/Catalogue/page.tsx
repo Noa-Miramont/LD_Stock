@@ -84,7 +84,7 @@ function CatalogueContent() {
       return `Bungalow ${stateLabels[state] || state} ${size}`;
     }
     
-    return `Conteneur ${size} ${stateLabels[state] || state}`;
+    return `Conteneur ${stateLabels[state] || state} ${size}`;
   };
 
   // Fonction pour formater les dimensions
@@ -223,7 +223,7 @@ function CatalogueContent() {
             key={container.id}
             id={container.id}
             image={container.image}
-            title={formatTitle(container.size, container.state, container.type)}
+            title={container.title ?? formatTitle(container.size, container.state, container.type)}
             description={container.description}
             littleDescription={container.littleDescription}
             price={formatPrice(container.purchasePrice)}

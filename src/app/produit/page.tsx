@@ -49,6 +49,8 @@ function ProduitContent() {
 
   // Fonction pour formater le titre
   const formatTitle = (): string => {
+    if (container.pageTitle) return container.pageTitle
+
     const stateLabels: Record<string, string> = {
       'neuf': 'Neuf',
       'occasion': 'Occasion',
@@ -90,6 +92,8 @@ function ProduitContent() {
     return `${container.dimensions.length}m x ${container.dimensions.width}m x ${container.dimensions.height}m`
   }
 
+  const formatSurfaceVolume = (value: number): string => value.toFixed(2)
+
   // Liste des caractéristiques
   const characteristics = [
     container.characteristic.first,
@@ -98,6 +102,7 @@ function ProduitContent() {
     container.characteristic.fourth,
     container.characteristic.fifth,
     container.characteristic.sixth,
+    container.characteristic.seventh,
   ].filter((item): item is string => Boolean(item))
 
   // Fonction pour gérer le clic sur "Demander un devis"
@@ -149,7 +154,13 @@ function ProduitContent() {
             {container.type === 'bungalow' ? (
               <BungalowGallery
                 key={container.id}
-                variant={container.id === 'bungalow-occasion-6x300' ? 'occasion' : 'neuf'}
+                variant={
+                  container.id === 'bungalow-occasion-6x300'
+                    ? 'occasion'
+                    : container.id === 'bungalow-neuf-6x250'
+                      ? 'neuf'
+                      : undefined
+                }
               />
             ) : (
               <ContainerScene containerSize={container.size} />
@@ -187,9 +198,7 @@ function ProduitContent() {
               <div className="flex-1 bg-white rounded-lg border border-[#E5E5E5] p-4 sm:p-5">
                 <p className="Inter text-xs sm:text-sm font-medium text-[#727272] mb-2">Vente</p>
                 <p className="Inter text-xl sm:text-2xl font-medium text-black">
-                  {container.type === 'bungalow'
-                    ? `À partir de ${formatPrice(container.purchasePrice)} € HT`
-                    : `${formatPrice(container.purchasePrice)}€`}
+                  À partir de {formatPrice(container.purchasePrice)} € HT
                 </p>
               </div>
               
@@ -216,6 +225,11 @@ function ProduitContent() {
             <p className="Inter text-base sm:text-lg text-[#727272]">
               {formatDimensions()}
             </p>
+            {container.dimensions.volume !== undefined && (
+              <p className="Inter text-base sm:text-lg text-[#727272]">
+                Surface : {formatSurfaceVolume(container.dimensions.storageCapacity)}m² / Volume : {formatSurfaceVolume(container.dimensions.volume)}m³
+              </p>
+            )}
           </section>
 
           {/* Caractéristiques */}
