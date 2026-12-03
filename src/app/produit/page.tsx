@@ -207,7 +207,7 @@ function ProduitContent() {
                 <div className="flex-1 bg-white rounded-lg border border-[#E5E5E5] p-4 sm:p-5">
                   <p className="Inter text-xs sm:text-sm font-medium text-[#727272] mb-2">Location</p>
                   <p className="Inter text-xl sm:text-2xl font-medium text-black">
-                    {formatPrice(container.rentalPrice)}€/mois
+                    {formatPrice(container.rentalPrice)}€ TTC/mois
                   </p>
                 </div>
               ) : canRent ? (
