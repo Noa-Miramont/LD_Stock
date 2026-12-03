@@ -76,7 +76,7 @@ export const containers: Container[] = [
     type: 'conteneur',
     size: '8 pieds',
     state: 'occasion',
-    title: 'Conteneur Occasion 8 pieds',
+    title: 'Conteneur Occasion ou Dernier Voyage 8 pieds',
     pageTitle: "Conteneur de stockage d'occasion ou maritime Dernier Voyage 8 pieds",
     description: "Conteneur de stockage d'occasion ou maritime dernier voyage de 8 pieds offrant une capacité de stockage supérieure tout en restant facile à installer dans des espaces restreints. Parfait pour sécuriser outils, marchandises ou équipements, etc.",
     littleDescription: "Conteneur d'occasion de 8 pieds, pratique pour un stockage supplémentaire.",
@@ -89,7 +89,7 @@ export const containers: Container[] = [
       volume: 9.82
     },
     purchasePrice: 1800,
-    rentalPrice: null,
+    rentalPrice: 80,
     characteristic: {
       first: "Étanche aux intempéries",
       second: "Sol en bois contreplaqué",
@@ -101,7 +101,7 @@ export const containers: Container[] = [
     deliveryOptions: {
       purchaseHomeDelivery: true,
       rentalHomeDelivery: true,
-      rentalOnSite: false,
+      rentalOnSite: true,
     },
   },
 
@@ -124,7 +124,7 @@ export const containers: Container[] = [
       volume: 9.82
     },
     purchasePrice: 2725,
-    rentalPrice: null,
+    rentalPrice: 80,
     characteristic: {
       first: "Étanche aux intempéries",
       second: "Sol en bois contreplaqué",
@@ -137,7 +137,7 @@ export const containers: Container[] = [
     deliveryOptions: {
       purchaseHomeDelivery: true,
       rentalHomeDelivery: true,
-      rentalOnSite: false,
+      rentalOnSite: true,
     },
   },
 
@@ -147,24 +147,27 @@ export const containers: Container[] = [
     type: 'conteneur',
     size: '10 pieds',
     state: 'occasion',
-    description: "Conteneur maritime 10 pieds d'occasion offrant un espace de stockage polyvalent et sécurisé. Sa taille intermédiaire en fait un excellent choix pour les chantiers et zones industrielles.",
+    title: 'Conteneur Occasion ou Dernier Voyage 10 pieds',
+    pageTitle: "Conteneur de stockage d'occasion ou maritime Dernier Voyage 10 pieds",
+    description: "Conteneur de stockage d'occasion ou maritime Dernier Voyage de 10 pieds offrant un espace de stockage polyvalent et sécurisé. Sa taille intermédiaire en fait un excellent choix pour les chantiers et zones industrielles.",
     littleDescription: "Conteneur 10 pieds d'occasion, bonne capacité et prix attractif.",
     image: '/models/images/10pieds.png',
     dimensions: {
       length: 2.99,
       width: 2.43,
       height: 2.59,
-      storageCapacity: 7.26
+      storageCapacity: 7.26,
+      volume: 15.89
     },
     purchasePrice: 1750,
     rentalPrice: 80,
     characteristic: {
-      first: "Étanche au intempérie",
-      second: "Structure robuste en acier",
-      third: "Sol en bois contreplaqué",
-      fourth: "Sécurisé avec fermeture renforcée",
-      fifth: "Certfifié pour usage maritime",
-      sixth: "Porte double battante",
+      first: "Étanches aux intempéries",
+      second: "Structure robuste en acier, en acier corten pour les conteneurs maritimes",
+      third: "Peut être de stockage ou pour usage maritime",
+      fourth: "Sol en bois contreplaqué",
+      fifth: "Doubles portes battantes",
+      sixth: "Livraison possible en supplément, sur devis",
     },
     deliveryOptions: {
       purchaseHomeDelivery: true,
@@ -179,24 +182,28 @@ export const containers: Container[] = [
     type: 'conteneur',
     size: '10 pieds',
     state: 'neuf',
-    description: 'Conteneur maritime 10 pieds neuf combinant compacité et grande résistance. Parfait pour le stockage professionnel et les installations modulaires de haute qualité.',
-    littleDescription: 'Conteneur 10 pieds neuf, robuste et adapté au stockage pro.',
+    title: 'Conteneur Neuf ou Premier Voyage 10 pieds',
+    pageTitle: 'Conteneur de stockage Neuf ou maritime Premier Voyage 10 pieds',
+    description: 'Conteneur de stockage Neuf ou maritime Premier Voyage de 10 pieds combinant compacité et grande résistance. Parfait pour le stockage professionnel ou personnel.',
+    littleDescription: 'Conteneur 10 pieds neuf, robuste et adapté au stockage professionnel.',
     image: '/models/images/10pieds.png',
     dimensions: {
       length: 2.99,
       width: 2.43,
       height: 2.59,
-      storageCapacity: 7.26
+      storageCapacity: 7.26,
+      volume: 15.89
     },
-    purchasePrice: 2690,
+    purchasePrice: 2890,
     rentalPrice: 80,
     characteristic: {
-      first: "Étanche au intempérie",
-      second: "Structure robuste en acier",
-      third: "Sol en bois contreplaqué",
-      fourth: "Sécurisé avec fermeture renforcée",
-      fifth: "Certfifié pour usage maritime",
-      sixth: "Porte double battante",
+      first: "Étanches aux intempéries",
+      second: "Structure robuste en acier, en acier corten pour les conteneurs maritimes",
+      third: "Peut être de stockage ou pour usage maritime",
+      fourth: "Sol en bois contreplaqué",
+      fifth: "Doubles portes battantes",
+      sixth: "Sécurisé avec une fermeture renforcée, retardateur d'effraction",
+      seventh: "Livraison possible en supplément, sur devis",
     },
     deliveryOptions: {
       purchaseHomeDelivery: true,
